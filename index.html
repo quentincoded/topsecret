@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A very important mission 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5fa2;--pink2:#ffd1e6;--ink:#2b1640;--card:#fff7fb;--gold:#ffd23f;--teal:#18b6a8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(ellipse at top,#3b1a6e 0%,#170a30 60%,#0b0518 100%) fixed;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px 120px}
+.card{background:var(--card);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--pink);
+  padding:28px 22px;max-width:420px;width:100%;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.hidden{display:none!important}
+h1{font-family:'Press Start 2P',monospace;font-size:15px;line-height:1.7;margin:0 0 14px}
+p{margin:8px 0 16px;font-size:16px;line-height:1.5}
+.big{font-size:44px;margin-bottom:8px}
+input[type=password],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;outline:none}
+input[type=password]:focus,textarea:focus{border-color:var(--pink)}
+textarea{resize:none;height:70px;font-size:15px}
+.btn{font-family:'Press Start 2P',monospace;font-size:12px;padding:14px 20px;border:3px solid var(--ink);border-radius:12px;
+  background:var(--pink);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .1s;user-select:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px;margin-top:14px}
+#s-ask.runaway{position:fixed;z-index:50;margin:0;transition:left .3s ease,top .3s ease;animation:none}
+.denied{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.6;color:#e0102f;min-height:20px;margin-top:14px}
+.denied.blink{animation:blink .35s}
+@keyframes blink{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.err{color:#d0204f;font-weight:700;min-height:22px;margin:10px 0 0}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* calendar */
+.cal{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:10px;margin:6px 0 12px}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.calhead b{font-family:'Press Start 2P',monospace;font-size:11px}
+.nav{border:2px solid var(--ink);background:var(--pink2);border-radius:8px;width:34px;height:30px;font-weight:900;cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{font-size:11px;font-weight:900;opacity:.6;padding:2px 0}
+.day{aspect-ratio:1;border:2px solid transparent;border-radius:9px;background:var(--pink2);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);padding:0}
+.day:hover:not(:disabled){border-color:var(--pink)}
+.day:disabled{background:transparent;opacity:.25;cursor:default}
+.day.sel{background:var(--pink);color:#fff;border-color:var(--ink);transform:scale(1.08)}
+.empty{aspect-ratio:1}
+.times{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 12px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:7px 12px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.chip.sel{background:var(--teal);color:#fff}
+.lbl{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 6px;opacity:.7}
+.stack{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:16px}
+.stack a{text-decoration:none}
+.small{font-size:13px;opacity:.7}
+.homework{display:flex;flex-direction:column;gap:8px;margin-top:18px;text-align:left}
+.homework a{display:block;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--pink2);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.homework a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+
+  <!-- 1. PASSWORD -->
+  <section class="card" id="s-lock">
+    <div class="big">🔒</div>
+    <h1>Top secret mission</h1>
+    <p>Only invited agents may proceed.<br>Enter the password:</p>
+    <div>
+      <input type="password" id="pw" placeholder="password" autocomplete="off" enterkeyhint="go">
+      <div class="row"><button class="btn" type="button" id="enterBtn">Enter ✨</button></div>
+    </div>
+    <div class="err" id="pwErr"></div>
+  </section>
+
+  <!-- 2. THE QUESTION -->
+  <section class="card hidden" id="s-ask">
+    <div class="big">💌</div>
+    <h1>Do you want to go on a date with <span class="name"></span>?</h1>
+    <div class="row">
+      <button class="btn" id="yes">Yes 💖</button>
+      <button class="btn alt" id="no">No</button>
+    </div>
+    <div class="denied" id="denied"></div>
+  </section>
+
+  <!-- 3. PICK A DATE -->
+  <section class="card hidden" id="s-pick">
+    <div class="big">🎉</div>
+    <h1>Congrats!</h1>
+    <p>You have been selected to watch <b>Avengers: Doomsday</b> with <b class="name"></b>.<br>Pick a date when you are free:</p>
+    <div class="cal">
+      <div class="calhead">
+        <button class="nav" id="prev">‹</button>
+        <b id="monthTitle"></b>
+        <button class="nav" id="next">›</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div id="timeBox" class="hidden">
+      <div class="lbl">What time?</div>
+      <div class="times" id="times"></div>
+      <div class="lbl">Anything else? (optional)</div>
+      <textarea id="note" placeholder="snack wishes, favourite cinema, ..."></textarea>
+    </div>
+    <div class="row"><button class="btn gold" id="confirm" disabled>Lock it in 🍿</button></div>
+    <div class="err" id="sendErr"></div>
+  </section>
+
+  <!-- 4. DONE -->
+  <section class="card hidden" id="s-done">
+    <div class="big">🍿💖</div>
+    <h1>Thanks for your submission!</h1>
+    <p><b class="name"></b> has been notified 📬</p>
+    <p id="doneText"></p>
+    <div class="homework">
+      <div class="lbl">📼 Homework before the date</div>
+      <a href="https://www.youtube.com/watch?v=PPyicGpuwyc" target="_blank" rel="noopener">⏳ Entire MCU timeline after Endgame till Doomsday</a>
+      <a href="https://www.youtube.com/results?search_query=looper+the+only+recap+you+need+before+avengers+doomsday" target="_blank" rel="noopener">🎬 Looper: The only recap you need before Doomsday</a>
+      <a href="https://www.youtube.com/results?search_query=countdown+to+avengers+doomsday+official+podcast" target="_blank" rel="noopener">🎙️ Marvel's official Countdown to Doomsday podcast</a>
+      <a href="https://www.youtube.com/results?search_query=loki+season+2+recap" target="_blank" rel="noopener">🕰️ Loki season 1 & 2 recap</a>
+      <a href="https://www.youtube.com/results?search_query=fantastic+four+first+steps+recap" target="_blank" rel="noopener">🚀 Fantastic Four: First Steps recap</a>
+      <a href="https://www.youtube.com/results?search_query=thunderbolts+recap+before+avengers+doomsday" target="_blank" rel="noopener">⚡ Thunderbolts* recap</a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================
+   ✏️  EDIT THESE SETTINGS
+   ===================================================== */
+const CONFIG = {
+  password:     "barcelona67",          // what they have to type (not case-sensitive)
+  yourName:     "Quentin",              // shown as <name>
+  scriptUrl:    "https://script.google.com/macros/s/AKfycby3V6Az7c01GFP2OUtBeM0DSVSPSOAiGbn06c7ZinmAk6dyEOC-jIomzZcvXC0pbvjP/exec", // Google Apps Script web app URL (see apps-script.gs)
+  secret:       "u#SdfvjJnC97^RtC5Rr4",     // must match SECRET in apps-script.gs
+  startDate:    "2026-12-19",        // first selectable day (YYYY-MM-DD)
+  monthsToShow: 3,                   // Dec, Jan, Feb
+  times:        ["14:00","17:00","19:30","21:00"],
+  defaultTime:  "19:30",
+  durationHours: 3                   // length of the calendar event
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll('.name').forEach(e => e.textContent = CONFIG.yourName);
+function show(id){ document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden')); $(id).classList.remove('hidden'); }
+
+/* ---------- 1. password ---------- */
+const wrong = ["Nope! 🙅", "Wrong! Are you even invited? 👀", `Hint: ask ${CONFIG.yourName} 😉`];
+let tries = 0;
+$('#enterBtn').addEventListener('click', checkPw);
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkPw(); } });
+function checkPw(){
+  if ($('#pw').value.trim().toLowerCase() === CONFIG.password.toLowerCase()) {
+    show('#s-ask');
+  } else {
+    $('#pwErr').textContent = wrong[Math.min(tries++, wrong.length - 1)];
+    const c = $('#s-lock'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  }
+}
+
+/* ---------- 2. the runaway No button ---------- */
+const noBtn = $('#no'), yesBtn = $('#yes');
+const askCard = $('#s-ask'), denied = $('#denied');
+const deniedTexts = ["ERROR ❌","ACCESS DENIED 🚫","Try again!","Are you sure?","Really?? 🥺","Think again!","Can't catch me!","Try the other one 👉","Error 404: No not found","Just click Yes 💖"];
+let dodges = 0;
+function dodge(e){
+  // red message, cycling forever
+  denied.textContent = deniedTexts[dodges++ % deniedTexts.length];
+  denied.classList.remove('blink'); void denied.offsetWidth; denied.classList.add('blink');
+  // the whole box (with both buttons) runs away
+  const card = askCard.getBoundingClientRect(), nb = noBtn.getBoundingClientRect();
+  if (!askCard.classList.contains('runaway')){
+    askCard.style.width = card.width + 'px'; askCard.style.left = card.left + 'px'; askCard.style.top = card.top + 'px';
+    askCard.classList.add('runaway'); void askCard.offsetWidth;
+  }
+  const h = askCard.getBoundingClientRect().height, pad = 8;
+  const offX = nb.left - card.left + nb.width/2, offY = nb.top - card.top + nb.height/2; // No button's spot inside the box
+  const maxX = Math.max(pad, innerWidth - card.width - pad), maxY = Math.max(pad, innerHeight - h - pad);
+  let x, y, best = null, bestD = -1;
+  for (let t = 0; t < 40; t++){
+    x = pad + Math.random() * (maxX - pad); y = pad + Math.random() * (maxY - pad);
+    const d = Math.hypot(x + offX - e.clientX, y + offY - e.clientY);
+    if (d > bestD){ bestD = d; best = [x, y]; }
+    if (d > 220) break;
+  }
+  askCard.style.left = best[0] + 'px'; askCard.style.top = best[1] + 'px';
+}
+noBtn.addEventListener('click', dodge);
+
+yesBtn.addEventListener('click', () => {
+  show('#s-pick');
+  renderCal();
+  startBattle();
+  heartBurst(innerWidth/2, innerHeight/2);
+});
+
+/* ---------- 3. calendar ---------- */
+const ymd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const start = ymd(CONFIG.startDate);
+const end = new Date(start.getFullYear(), start.getMonth() + CONFIG.monthsToShow, 0);
+let view = new Date(start.getFullYear(), start.getMonth(), 1), sel = null, selTime = CONFIG.defaultTime;
+const sameDay = (a,b) => a && b && a.toDateString() === b.toDateString();
+
+function renderCal(){
+  $('#monthTitle').textContent = view.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+  $('#prev').disabled = view <= new Date(start.getFullYear(), start.getMonth(), 1);
+  $('#next').disabled = view >= new Date(end.getFullYear(), end.getMonth(), 1);
+  const g = $('#grid'); g.innerHTML = '';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(w => g.insertAdjacentHTML('beforeend', `<div class="wd">${w}</div>`));
+  const offset = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+  for (let i = 0; i < offset; i++) g.insertAdjacentHTML('beforeend', '<div class="empty"></div>');
+  for (let d = 1; d <= days; d++){
+    const date = new Date(view.getFullYear(), view.getMonth(), d);
+    const b = document.createElement('button');
+    b.className = 'day' + (sameDay(date, sel) ? ' sel' : ''); b.textContent = d;
+    b.disabled = date < start || date > end;
+    b.onclick = () => { sel = date; renderCal(); $('#timeBox').classList.remove('hidden'); $('#confirm').disabled = false; };
+    g.appendChild(b);
+  }
+}
+$('#prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderCal(); };
+$('#next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderCal(); };
+
+function renderTimes(){
+  $('#times').innerHTML = '';
+  CONFIG.times.forEach(t => {
+    const c = document.createElement('button');
+    c.className = 'chip' + (t === selTime ? ' sel' : ''); c.textContent = t;
+    c.onclick = () => { selTime = t; renderTimes(); };
+    $('#times').appendChild(c);
+  });
+}
+renderTimes();
+
+/* ---------- 4. confirm, email + calendar ---------- */
+const pad2 = n => String(n).padStart(2, '0');
+
+$('#confirm').onclick = async () => {
+  const btn = $('#confirm'), err = $('#sendErr');
+  const nice = sel.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const note = $('#note').value.trim();
+  btn.disabled = true; btn.textContent = 'Sending... 💌'; err.textContent = '';
+  let ok = false;
+  try {
+    // text/plain avoids a CORS preflight, which Apps Script can't answer
+    const res = await fetch(CONFIG.scriptUrl, {
+      method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({
+        secret: CONFIG.secret,
+        date: `${sel.getFullYear()}-${pad2(sel.getMonth()+1)}-${pad2(sel.getDate())}`,
+        time: selTime, hours: CONFIG.durationHours, note
+      })
+    });
+    const data = await res.json();
+    ok = res.ok && data.ok === true;   // only true if the calendar event was really created
+  } catch (e) { ok = false; }
+
+  if (ok) {
+    $('#doneText').innerHTML = `See you on <b>${nice}</b> at <b>${selTime}</b> for Avengers: Doomsday! 🦸`;
+    show('#s-done');
+    heartBurst(innerWidth/2, innerHeight/2); heartBurst(innerWidth/4, innerHeight/3); heartBurst(innerWidth*.75, innerHeight/3);
+  } else {
+    err.textContent = 'Oops, the message got lost in the multiverse 🌀 Please try again!';
+    btn.disabled = false; btn.textContent = 'Try again 🍿';
+  }
+};
+
+/* =====================================================
+   PIXEL ART BACKGROUND: stars + hero vs robot battle
+   ===================================================== */
+const cv = $('#bg'), cx = cv.getContext('2d');
+let W, H, PX;
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; PX = Math.max(3, Math.round(Math.min(W, H) / 150)); cx.imageSmoothingEnabled = false; }
+resize(); addEventListener('resize', resize);
+
+const stars = Array.from({length: 120}, () => ({x: Math.random(), y: Math.random() * .8, s: Math.random() < .2 ? 2 : 1, t: Math.random() * 6}));
+
+const HERO = [
+  "...HHHH...",
+  "..HSSSSH..",
+  "..SESSES..",
+  "..SSSSSS..",
+  "...SSSS...",
+  ".CBBYYBBC.",
+  "CSBBYYBBSC",
+  "CSBBBBBBSC",
+  "C.BBBBBB.C",
+  "C.BB..BB.C",
+  "..BB..BB..",
+  "..KK..KK.."];
+const ROBOT = [
+  "..GGGGGG..",
+  ".GGGGGGGG.",
+  ".GRRGGRRG.",
+  ".GGGGGGGG.",
+  "..GMMMMG..",
+  "...GGGG...",
+  ".DDDDDDDD.",
+  "DDGDDDDGDD",
+  "DD.DDDD.DD",
+  "...DDDD...",
+  "...D..D...",
+  "..DD..DD.."];
+const HEART = [".X.X.","XXXXX","XXXXX",".XXX.","..X.."];
+const heroPal = [
+  {H:'#3b2412',S:'#f2c9a0',E:'#1a1a1a',C:'#e8344a',B:'#2f5bd8',Y:'#ffd23f',K:'#1d2a6b', beam:'#7fe3ff'},
+  {H:'#111111',S:'#c98b5e',E:'#1a1a1a',C:'#ffd23f',B:'#7b3fe4',Y:'#ffffff',K:'#3a1a7a', beam:'#ffd23f'},
+  {H:'#ff5fa2',S:'#ffe0c8',E:'#1a1a1a',C:'#18b6a8',B:'#ff5fa2',Y:'#ffffff',K:'#7a1f4f', beam:'#ff8fc4'}];
+const robotPal = {G:'#8a8fa3',R:'#ff3b3b',M:'#3a3d4a',D:'#5a5f73'};
+const flashPal = {G:'#fff',R:'#fff',M:'#fff',D:'#fff'};
+
+function sprite(rows, pal, x, y, flip, scale = PX){
+  for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++){
+    const ch = rows[r][flip ? rows[r].length - 1 - c : c];
+    if (ch !== '.' && pal[ch]) { cx.fillStyle = pal[ch]; cx.fillRect(Math.round(x + c*scale), Math.round(y + r*scale), scale, scale); }
+  }
+}
+
+let battle = false, robots = [], shots = [], parts = [], spawnT = 1, heroT = [0.5, 1.1, 1.7];
+const lane = i => H - PX*16 - i * PX*22;          // 0 = ground, 1-2 = flying
+const heroX = i => PX*4 + i * PX*5;
+function startBattle(){ battle = true; }
+
+function boom(x, y, n = 18, colors = ['#ffd23f','#ff8a3d','#ff3b3b','#fff']){
+  for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, v = (1 + Math.random()*3) * PX * 20;
+    parts.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, life: .6 + Math.random()*.4, c: colors[i % colors.length]}); }
+}
+function heartBurst(x, y){
+  for (let i = 0; i < 16; i++){ const a = Math.random()*Math.PI*2, v = (2 + Math.random()*3) * PX * 25;
+    parts.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v - PX*40, life: 1.4, c: ['#ff5fa2','#ffd1e6','#ff3b7a'][i%3], heart: true}); }
+}
+
+let last = performance.now(), T = 0;
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  cx.clearRect(0, 0, W, H);
+
+  // stars
+  stars.forEach(s => { cx.globalAlpha = .4 + .6 * Math.abs(Math.sin(T*1.5 + s.t)); cx.fillStyle = '#fff';
+    cx.fillRect(Math.round(s.x*W), Math.round(s.y*H), s.s*PX/2, s.s*PX/2); });
+  cx.globalAlpha = 1;
+
+  if (battle){
+    // ground
+    cx.fillStyle = '#2b1640'; cx.fillRect(0, H - PX*4, W, PX*4);
+    cx.fillStyle = '#4a2a75'; for (let x = 0; x < W; x += PX*4) cx.fillRect(x, H - PX*4, PX*2, PX);
+
+    // spawn robots
+    if ((spawnT -= dt) <= 0){ spawnT = 1 + Math.random()*1.6;
+      robots.push({x: W + PX*10, l: Math.floor(Math.random()*3), hp: 2, flash: 0, v: PX*(12 + Math.random()*14)}); }
+
+    // heroes shoot
+    for (let i = 0; i < 3; i++){
+      if ((heroT[i] -= dt) <= 0){ heroT[i] = .5 + Math.random()*.7;
+        if (robots.some(r => r.l === i && r.x < W)) shots.push({x: heroX(i) + PX*10, y: lane(i) + PX*6, l: i, c: heroPal[i].beam}); }
+      const bob = i ? Math.sin(T*3 + i) * PX*1.5 : 0;
+      sprite(HERO, heroPal[i], heroX(i), lane(i) + bob, false);
+    }
+
+    // shots
+    shots.forEach(s => { s.x += PX*120*dt; cx.fillStyle = s.c; cx.fillRect(s.x, s.y, PX*5, PX); cx.fillStyle = '#fff'; cx.fillRect(s.x + PX*3, s.y, PX*2, PX); });
+
+    // robots
+    robots.forEach(r => {
+      r.x -= r.v*dt; r.flash -= dt;
+      shots.forEach(s => { if (!s.dead && s.l === r.l && s.x + PX*5 > r.x && s.x < r.x + PX*10){ s.dead = true; r.hp--; r.flash = .1;
+        if (r.hp <= 0){ r.dead = true; boom(r.x + PX*5, lane(r.l) + PX*6); } } });
+      if (r.x < heroX(r.l) + PX*12 && !r.dead){ r.dead = true; boom(r.x + PX*5, lane(r.l) + PX*6, 10); }
+      const bob = r.l ? Math.sin(T*4 + r.x) * PX : 0;
+      if (!r.dead) sprite(ROBOT, r.flash > 0 ? flashPal : robotPal, r.x, lane(r.l) + bob, true);
+    });
+    robots = robots.filter(r => !r.dead);
+    shots = shots.filter(s => !s.dead && s.x < W);
+  }
+
+  // particles
+  parts.forEach(p => { p.life -= dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += PX*(p.heart ? 60 : 30)*dt; p.vx *= .98;
+    cx.globalAlpha = Math.max(0, Math.min(1, p.life*2));
+    if (p.heart) sprite(HEART, {X: p.c}, p.x, p.y, false, Math.max(2, PX*.8));
+    else { cx.fillStyle = p.c; cx.fillRect(p.x, p.y, PX, PX); } });
+  cx.globalAlpha = 1;
+  parts = parts.filter(p => p.life > 0);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
