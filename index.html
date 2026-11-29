@@ -155,7 +155,7 @@ document.querySelectorAll('.name').forEach(e => e.textContent = CONFIG.yourName)
 function show(id){ document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden')); $(id).classList.remove('hidden'); }
 
 /* ---------- 1. password ---------- */
-const wrong = ["Nope! 🙅", "Wrong! Are you even invited? 👀", `Hint: ask ${CONFIG.yourName} 😉`];
+const wrong = ["Nope! 🙅", "Wrong! Are you even invited? 👀", "Hint: Barcelona","Hint: En ort womer werdet ane gah","Hint: En glutefreie ort","Hint: uf de präsi gsi","Hint: Cinnamon Rolls","Okay ich glaub du bisch die falsch person lol"];
 let tries = 0;
 $('#enterBtn').addEventListener('click', checkPw);
 $('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkPw(); } });
