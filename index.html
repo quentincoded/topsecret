@@ -85,7 +85,7 @@ textarea{resize:none;height:70px;font-size:15px}
     <div class="big">💌</div>
     <h1>Do you want to go on a date with <span class="name"></span>?</h1>
     <div class="row">
-      <button class="btn" id="yes">Yes 💖</button>
+      <button class="btn" id="yes">Yes! 😎</button>
       <button class="btn alt" id="no">No</button>
     </div>
     <div class="denied" id="denied"></div>
@@ -138,14 +138,14 @@ textarea{resize:none;height:70px;font-size:15px}
    ✏️  EDIT THESE SETTINGS
    ===================================================== */
 const CONFIG = {
-  password:     "barcelona67",          // what they have to type (not case-sensitive)
+  password:     "Chök",          // what they have to type (not case-sensitive)
   yourName:     "Quentin",              // shown as <name>
   scriptUrl:    "https://script.google.com/macros/s/AKfycby3V6Az7c01GFP2OUtBeM0DSVSPSOAiGbn06c7ZinmAk6dyEOC-jIomzZcvXC0pbvjP/exec", // Google Apps Script web app URL (see apps-script.gs)
   secret:       "u#SdfvjJnC97^RtC5Rr4",     // must match SECRET in apps-script.gs
   startDate:    "2026-12-19",        // first selectable day (YYYY-MM-DD)
   monthsToShow: 3,                   // Dec, Jan, Feb
-  times:        ["14:00","17:00","19:30","21:00"],
-  defaultTime:  "19:30",
+  times:        ["20:10","20:15 (4Dx)"],
+  defaultTime:  "20:10",
   durationHours: 3                   // length of the calendar event
 };
 /* ===================================================== */
@@ -171,7 +171,7 @@ function checkPw(){
 /* ---------- 2. the runaway No button ---------- */
 const noBtn = $('#no'), yesBtn = $('#yes');
 const askCard = $('#s-ask'), denied = $('#denied');
-const deniedTexts = ["ERROR ❌","ACCESS DENIED 🚫","Try again!","Are you sure?","Really?? 🥺","Think again!","Can't catch me!","Try the other one 👉","Error 404: No not found","Just click Yes 💖"];
+const deniedTexts = ["WRONG ANSWER", "INCORRECT", "Try again!", "Really?!!", "Think again!", "Are you sure?", "Try the other one 👉", "Error 404: No not found", "Just click Yes FFS"];
 let dodges = 0;
 function dodge(e){
   // red message, cycling forever
