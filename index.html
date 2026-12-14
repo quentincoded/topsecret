@@ -107,18 +107,15 @@ textarea{resize:none;height:70px;font-size:15px}
     <div id="timeBox" class="hidden">
       <div class="lbl">What time?</div>
       <div class="times" id="times"></div>
-      <div class="lbl">Anything else? (optional)</div>
-      <textarea id="note" placeholder="snack wishes, favourite cinema, ..."></textarea>
     </div>
-    <div class="row"><button class="btn gold" id="confirm" disabled>Lock it in 🍿</button></div>
-    <div class="err" id="sendErr"></div>
+    <div class="row"><button class="btn gold" id="confirm" disabled>Confirm date 🍿</button></div>
   </section>
 
   <!-- 4. DONE -->
   <section class="card hidden" id="s-done">
     <div class="big">🍿💖</div>
-    <h1>Thanks for your submission!</h1>
-    <p><b class="name"></b> has been notified 📬</p>
+    <h1>It's a date!</h1>
+    <p>Your date is picked! 🎉</p>
     <p id="doneText"></p>
     <div class="homework">
       <div class="lbl">📼 Homework before the date</div>
@@ -140,13 +137,10 @@ textarea{resize:none;height:70px;font-size:15px}
 const CONFIG = {
   password:     "Chök",          // what they have to type (not case-sensitive)
   yourName:     "Quentin",              // shown as <name>
-  scriptUrl:    "https://script.google.com/macros/s/AKfycby3V6Az7c01GFP2OUtBeM0DSVSPSOAiGbn06c7ZinmAk6dyEOC-jIomzZcvXC0pbvjP/exec", // Google Apps Script web app URL (see apps-script.gs)
-  secret:       "u#SdfvjJnC97^RtC5Rr4",     // must match SECRET in apps-script.gs
   startDate:    "2026-12-19",        // first selectable day (YYYY-MM-DD)
   monthsToShow: 3,                   // Dec, Jan, Feb
   times:        ["20:10","20:15 (4Dx)"],
-  defaultTime:  "20:10",
-  durationHours: 3                   // length of the calendar event
+  defaultTime:  "20:10"
 };
 /* ===================================================== */
 
@@ -242,37 +236,12 @@ function renderTimes(){
 }
 renderTimes();
 
-/* ---------- 4. confirm, email + calendar ---------- */
-const pad2 = n => String(n).padStart(2, '0');
-
-$('#confirm').onclick = async () => {
-  const btn = $('#confirm'), err = $('#sendErr');
+/* ---------- 4. confirm date ---------- */
+$('#confirm').onclick = () => {
   const nice = sel.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
-  const note = $('#note').value.trim();
-  btn.disabled = true; btn.textContent = 'Sending... 💌'; err.textContent = '';
-  let ok = false;
-  try {
-    // text/plain avoids a CORS preflight, which Apps Script can't answer
-    const res = await fetch(CONFIG.scriptUrl, {
-      method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({
-        secret: CONFIG.secret,
-        date: `${sel.getFullYear()}-${pad2(sel.getMonth()+1)}-${pad2(sel.getDate())}`,
-        time: selTime, hours: CONFIG.durationHours, note
-      })
-    });
-    const data = await res.json();
-    ok = res.ok && data.ok === true;   // only true if the calendar event was really created
-  } catch (e) { ok = false; }
-
-  if (ok) {
-    $('#doneText').innerHTML = `See you on <b>${nice}</b> at <b>${selTime}</b> for Avengers: Doomsday! 🦸`;
-    show('#s-done');
-    heartBurst(innerWidth/2, innerHeight/2); heartBurst(innerWidth/4, innerHeight/3); heartBurst(innerWidth*.75, innerHeight/3);
-  } else {
-    err.textContent = 'Oops, the message got lost in the multiverse 🌀 Please try again!';
-    btn.disabled = false; btn.textContent = 'Try again 🍿';
-  }
+  $('#doneText').innerHTML = `See you on <b>${nice}</b> at <b>${selTime}</b> for Avengers: Doomsday! 🦸`;
+  show('#s-done');
+  heartBurst(innerWidth/2, innerHeight/2); heartBurst(innerWidth/4, innerHeight/3); heartBurst(innerWidth*.75, innerHeight/3);
 };
 
 /* =====================================================
